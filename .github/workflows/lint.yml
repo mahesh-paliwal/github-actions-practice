@@ -14,6 +14,17 @@ jobs:
       - name: Checkout/Clone the code
         # run: git clone repo url/uses: actions/checkout@v4
         uses: actions/checkout@v7
+      # This step will install python
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      # This step will setup docker
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
       # This step will install the linting tool
       - name: Install Linter
         run: pip install ruff
