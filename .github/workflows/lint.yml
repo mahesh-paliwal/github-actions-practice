@@ -25,6 +25,12 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: username/my-app:latest
       # This step will install the linting tool
       - name: Install Linter
         run: pip install ruff
