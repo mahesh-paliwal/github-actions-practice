@@ -19,6 +19,12 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      # This step will install the linting tool
+      - name: Install Linter
+        run: pip install ruff
+      # This step will run the linter
+      - name: Check the files for linting
+        run: ruff check .
       # This step will setup docker
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
@@ -31,10 +37,4 @@ jobs:
         with:
           push: true
           tags:  ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
-      # This step will install the linting tool
-      - name: Install Linter
-        run: pip install ruff
-      # This step will run the linter
-      - name: Check the files for linting
-        run: ruff check .
         
