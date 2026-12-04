@@ -14,6 +14,21 @@ jobs:
       - name: Checkout/Clone the code
         # run: git clone repo url/uses: actions/checkout@v4
         uses: actions/checkout@v7
+      # This step will steup node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # ESLint and Prettier must be in `package.json`
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Run linters
+        uses: wearerequired/lint-action@v3
+        with:
+          eslint: true
+          prettier: true
       # This step will install python
       - name: Set up Python
         uses: actions/setup-python@v7
